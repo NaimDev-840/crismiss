@@ -10,11 +10,56 @@
     <h1>Laissez-moi un petit message sur le sapin !</h1>
     <p id="count">0 message</p>
     <i id="instruction">Déposez une boule avec un message !</i>
+
     <div id="tree">
         <img id="treeImage" src="tree.png" alt="Sapin de Noël">
     </div>
+
     <p id="hint" hidden>Cliquez sur le sapin pour placer votre boule !</p>
     <button id="decorateButton">Décorer !</button>
-    <button id="cancelButton" class="outline" hidden>cancel :[</button>
+    <button id="cancelButton" class="outline" hidden>Annuler</button>
+
+    <dialog id="readBox">
+        <img id="readGift" alt="" width="80">
+        <p id="readMessage"></p>
+        <p id="readName" class="note"></p>
+        <button id="closeButton" class="outline">close</button>
+    </dialog>
+
+    <dialog id="writeBox">
+        <form id="form">
+            <h2>Laisse un message !</h2>
+
+            <p>Choisis une boule :</p>
+            <div id="picker">
+                <label>
+                    <input type="radio" name="gift" value="gift1.png" checked>
+                    <img src="gift1.png" alt="Gift 1">
+                </label>
+                <label>
+                    <input type="radio" name="gift" value="gift2.png">
+                    <img src="gift2.png" alt="Gift 2">
+                </label>
+                <label>
+                    <input type="radio" name="gift" value="gift3.png">
+                    <img src="gift3.png" alt="Gift 3">
+                </label>
+            </div>
+
+            <label for="nameInput">Ton nom</label>
+            <input id="nameInput" type="text" maxlength="30" required>
+
+            <label for="messageInput">Ton message</label>
+            <textarea id="messageInput" maxlength="200" rows="4" required></textarea>
+
+            <p class="note">Tous les visiteurs peuvent voir ce message :D</p>
+
+            <button type="submit">Accroche la boule sur le sapin</button>
+            <button type="button" id="formCancel" class="outline">Annuler</button>
+        </form>
+    </dialog>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
